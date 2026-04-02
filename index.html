@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FestX Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- AUTH -->
+<div id="auth" class="center">
+  <div class="box">
+    <h2>FestX Login</h2>
+    <input id="email" placeholder="Email">
+    <input id="password" placeholder="Password">
+    <select id="role">
+      <option>Participant</option>
+      <option>Admin</option>
+      <option>Coordinator</option>
+    </select>
+    <button onclick="login()">Enter</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="app" class="hidden">
+
+<nav>
+  <h2>FestX Dashboard</h2>
+  <button onclick="logout()">Logout</button>
+</nav>
+
+<div class="container">
+
+<!-- REGISTRATION -->
+<div class="card">
+  <h3>Registration</h3>
+  <input id="name" placeholder="Name">
+  <input id="event" placeholder="Event">
+  <button onclick="register()">Register</button>
+</div>
+
+<!-- ADMIN TABLE -->
+<div class="card">
+  <h3>Registrations</h3>
+  <input id="search" placeholder="Search..." onkeyup="renderTable()">
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Event</th><th>Status</th><th>Action</th></tr>
+    </thead>
+    <tbody id="table"></tbody>
+  </table>
+</div>
+
+<!-- CERTIFICATE -->
+<div class="card">
+  <h3>Certificate Generator</h3>
+  <input id="certName" placeholder="Participant Name">
+  <select id="certType">
+    <option>Participation</option>
+    <option>Winner</option>
+    <option>Runner-up</option>
+  </select>
+  <button onclick="generateCert()">Generate</button>
+  <div id="certPreview" class="preview"></div>
+</div>
+
+<!-- ATTENDANCE -->
+<div class="card">
+  <h3>Attendance</h3>
+  <input id="attName" placeholder="Name">
+  <button onclick="markAttendance()">Mark Present</button>
+  <p id="attCount">Present: 0</p>
+</div>
+
+<!-- PASS -->
+<div class="card">
+  <h3>Entry Pass</h3>
+  <input id="passName" placeholder="Name">
+  <button onclick="generatePass()">Generate Pass</button>
+  <div id="passPreview" class="preview"></div>
+</div>
+
+<!-- EVENTS -->
+<div class="card">
+  <h3>Events</h3>
+  <input id="eventName" placeholder="Event Name">
+  <button onclick="addEvent()">Add Event</button>
+  <ul id="eventList"></ul>
+</div>
+
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
